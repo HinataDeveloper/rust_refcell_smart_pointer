@@ -1,4 +1,3 @@
 # Learning `RefCell` Smart Pointer in Rust Programming Language
 
-## You can see all my practice in snapshots folder
-
+## You can find all my practices in snapshots folder
