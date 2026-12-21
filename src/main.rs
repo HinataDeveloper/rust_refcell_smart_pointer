@@ -1,5 +1,5 @@
 // main.rs
-// Date: Mon Dec 21 2026
+// Date: Tue Dec 22 2026
 // Educational and Practice Rust Programming Language Code
 
 // Project: Learning RefCell smart pointer
@@ -15,7 +15,7 @@
 // host: x86_64-unknown-linux-gnu
 // release: 1.103.0-nightly
 // LLVM version: 23.1.8
-//
+
 // cargo 1.103.0-nightly (27b02cce6 2026-12-18)
 // release: 1.103.0-nightly
 // commit-hash: 27b02cce6f8ff92dbf8656e555562a9f7af4c850
@@ -26,12 +26,8 @@
 // ssl: OpenSSL 3.6.3 9 Jun 2026
 // os: Fedora 45.0.0 [64-bit]
 
-use std::cell::RefCell;
-
 fn main() {
     println!("\n");
-
-    
 
     println!("\nThe End ...\n");
 }
