@@ -29,44 +29,5 @@
 fn main() {
     println!("\n");
 
-    let raphael = Person {
-        id: 20003,
-        first_name: String::from("Raphael"),
-        last_name: String::from("Green"),
-        age: 96,
-    };
-
-    println!("raphael id: {}", raphael.id);
-    println!("raphael age: {}", raphael.age);
-
-    println!("full name is: {}", raphael.full_name());
-
     println!("\nThe End ...\n");
-}
-
-struct Person {
-    id: u64,
-    first_name: String,
-    last_name: String,
-    age: u32,
-}
-
-trait PersonBehavior {
-    fn first_name(&self) -> &str;
-    fn last_name(&self) -> &str;
-    fn full_name(&self) -> String {
-        let name = self.first_name();
-        let family = self.last_name();
-        name.to_owned() + " " + family
-    }
-}
-
-impl PersonBehavior for Person {
-    fn first_name(&self) -> &str {
-        &self.first_name
-    }
-
-    fn last_name(&self) -> &str {
-        &self.last_name
-    }
 }
