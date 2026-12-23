@@ -1,17 +1,17 @@
 // main.rs
-// Date: Tue Dec 22 2026
+// Date: Wed Dec 23 2026
 // Educational and Practice Rust Programming Language Code
 
 // Project: Learning RefCell smart pointer
 // Goal: ...
 // Dependency: ...
 
-// Kernel Version: 7.3.7-300.fc45.x86_64
+// Kernel Version: 7.3.10-300.fc45.x86_64
 
-// rustc 1.103.0-nightly (bd0fb336e 2026-12-21)
+// rustc 1.103.0-nightly (7e1da703d 2026-12-22)
 // binary: rustc
-// commit-hash: bd0fb336e8ff18611c2743d68fd5ae792664e3d8
-// commit-date: 2026-12-21
+// commit-hash: 7e1da703d5746375a7ec01669c778dc0e2246c35
+// commit-date: 2026-12-22
 // host: x86_64-unknown-linux-gnu
 // release: 1.103.0-nightly
 // LLVM version: 23.1.8
@@ -26,8 +26,43 @@
 // ssl: OpenSSL 3.6.3 9 Jun 2026
 // os: Fedora 45.0.0 [64-bit]
 
+use std::cell::RefCell;
+
+use rust_refcell_smart_pointer::LimitTracker;
+use rust_refcell_smart_pointer::Messenger;
+
 fn main() {
     println!("\n");
+    let my_messenger = MyMessenger::new();
+    let mut limit_tracker = LimitTracker::new(&my_messenger, 100);
+
+    limit_tracker.set_value(100);
+
+    let sm = my_messenger
+        .sent_messange
+        .borrow()
+        .first()
+        .map_or_else(String::new, std::borrow::ToOwned::to_owned);
+    println!("sent message is: {sm}");
 
     println!("\nThe End ...\n");
+}
+
+struct MyMessenger {
+    sent_messange: RefCell<Vec<String>>,
+}
+
+impl MyMessenger {
+    #[must_use]
+    pub const fn new() -> Self {
+        Self {
+            sent_messange: RefCell::new(vec![]),
+        }
+    }
+}
+
+impl Messenger for MyMessenger {
+    fn send(&self, msg: &str) {
+        self.sent_messange.borrow_mut().push(String::from(msg));
+    }
 }
