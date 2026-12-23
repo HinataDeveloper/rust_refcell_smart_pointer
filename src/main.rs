@@ -26,43 +26,8 @@
 // ssl: OpenSSL 3.6.3 9 Jun 2026
 // os: Fedora 45.0.0 [64-bit]
 
-use std::cell::RefCell;
-
-use rust_refcell_smart_pointer::LimitTracker;
-use rust_refcell_smart_pointer::Messenger;
-
 fn main() {
     println!("\n");
-    let my_messenger = MyMessenger::new();
-    let mut limit_tracker = LimitTracker::new(&my_messenger, 100);
-
-    limit_tracker.set_value(100);
-
-    let sm = my_messenger
-        .sent_messange
-        .borrow()
-        .first()
-        .map_or_else(String::new, std::borrow::ToOwned::to_owned);
-    println!("sent message is: {sm}");
 
     println!("\nThe End ...\n");
-}
-
-struct MyMessenger {
-    sent_messange: RefCell<Vec<String>>,
-}
-
-impl MyMessenger {
-    #[must_use]
-    pub const fn new() -> Self {
-        Self {
-            sent_messange: RefCell::new(vec![]),
-        }
-    }
-}
-
-impl Messenger for MyMessenger {
-    fn send(&self, msg: &str) {
-        self.sent_messange.borrow_mut().push(String::from(msg));
-    }
 }
