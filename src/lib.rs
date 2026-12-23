@@ -72,3 +72,40 @@ impl<'a, T: Messenger> LimitTracker<'a, T> {
         }
     }
 }
+
+#[cfg(test)]
+mod my_test {
+
+    use std::cell::RefCell;
+
+    use super::*;
+
+    struct MockMessenger {
+        sent_message: RefCell<Vec<String>>,
+    }
+
+    impl MockMessenger {
+        #[must_use]
+        pub const fn new() -> Self {
+            Self {
+                sent_message: RefCell::new(vec![]),
+            }
+        }
+    }
+
+    impl Messenger for MockMessenger {
+        fn send(&self, msg: &str) {
+            self.sent_message.borrow_mut().push(String::from(msg));
+        }
+    }
+
+    #[test]
+    fn it_send_an_over_75_percent_warning_message() {
+        let mock_messenger = MockMessenger::new();
+        let mut limit_tracker = LimitTracker::new(&mock_messenger, 100);
+
+        limit_tracker.set_value(100);
+
+        assert_eq!(mock_messenger.sent_message.borrow().len(), 1);
+    }
+}
