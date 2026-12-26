@@ -26,20 +26,8 @@
 // ssl: OpenSSL 3.6.3 9 Jun 2026
 // os: Fedora 45.0.0 [64-bit]
 
-use std::cell::RefCell;
-
 fn main() {
     println!("\n");
-
-    let alpha = RefCell::new(191);
-    println!("before: value of alpha is: {}", alpha.borrow());
-
-    {
-        let mut alpha_mut = alpha.borrow_mut();
-        *alpha_mut *= 10;
-    }
-
-    println!("after: value of alpha is: {}", alpha.borrow());
 
     println!("\nThe End ...\n");
 }
